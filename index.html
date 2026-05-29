@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  DOCUMENT TYPE & LANG
+  ============================================================================
+  - `<!DOCTYPE html>` is the minimal, standards-compliant HTML5 doctype.
+    It triggers "standards mode" in all browsers, avoiding legacy "quirks mode".
+  - `lang="en"` on <html> is CRITICAL for accessibility: screen readers use it
+    to select the correct speech synthesis engine and pronunciation rules.
+    Always use a valid BCP 47 language tag (e.g., "el" for Greek, "fr" for French).
+  ============================================================================
+-->
+<html lang="en">
+
+<head>
+  <!--
+    ==========================================================================
+    CHARACTER ENCODING
+    ==========================================================================
+    - `charset="UTF-8"` MUST be the very first <meta> tag and within the first
+      1024 bytes of the document. Browsers begin parsing before the full <head>
+      is loaded; declaring encoding late can cause character misinterpretation
+      (mojibake) or security vulnerabilities (e.g., UTF-7 injection attacks).
+    ==========================================================================
+  -->
+  <meta charset="UTF-8">
+
+  <!--
+    ==========================================================================
+    VIEWPORT
+    ==========================================================================
+    - `width=device-width` instructs the browser to use the physical screen
+      width as the layout viewport, instead of defaulting to a ~980px
+      "virtual viewport" (the old mobile behavior that made sites render tiny).
+    - `initial-scale=1.0` sets the default zoom level to 1:1. 
+    - OMITTING `user-scalable=no` is a deliberate accessibility decision.
+      Preventing user zoom violates WCAG 1.4.4 (Resize Text) and is harmful
+      to users with low vision who rely on pinch-to-zoom.
+    ==========================================================================
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--
+    ==========================================================================
+    CANONICAL URL
+    ==========================================================================
+    - Prevents duplicate-content SEO penalties when the same page is
+      accessible via multiple URLs (http vs https, trailing slash, www vs
+      non-www, UTM parameters, etc.).
+    - Search engine crawlers treat this as the authoritative URL for indexing.
+    - Replace with your actual production domain.
+    ==========================================================================
+  -->
+  <link rel="canonical" href="https://www.yourportfolio.com/">
+
+  <!--
+    ==========================================================================
+    PRIMARY SEO META TAGS
+    ==========================================================================
+    - <title>: The single most important on-page SEO element. Also the text
+      shown in browser tabs and bookmark lists. Keep under ~60 characters to
+      avoid truncation in SERPs. The pattern "Name — Role | Brand" is a
+      widely-adopted convention for personal sites.
+    - `description`: Shown as the snippet text in Google/Bing search results.
+      Does not directly influence ranking, but dramatically affects click-through
+      rate (CTR). Target 120–160 characters. Be specific and compelling.
+    - `author`: Signals document ownership; used by some aggregator tools
+      and RSS readers.
+    - `robots`: `index, follow` is the default behavior, but being explicit
+      is a defensive practice. Other valid values include `noindex`, `nofollow`,
+      `noarchive`, `nosnippet`.
+    ==========================================================================
+  -->
+  <title>Alex Rivera — Full-Stack Engineer & Open Source Advocate</title>
+  <meta name="description" content="Alex Rivera is a Full-Stack Engineer based in Berlin specializing in React, Node.js, and distributed systems. View projects, open-source contributions, and get in touch.">
+  <meta name="author" content="Alex Rivera">
+  <meta name="robots" content="index, follow">
+
+  <!--
+    ==========================================================================
+    OPEN GRAPH PROTOCOL (OGP) — SOCIAL MEDIA SHARING
+    ==========================================================================
+    When a URL is shared on Facebook, LinkedIn, Slack, iMessage, Discord,
+    WhatsApp, and most modern platforms, their crawlers read these <meta>
+    tags to generate a rich "link preview" card (image, title, description).
+    Without OGP, platforms make unpredictable guesses about which content
+    to display — often producing poor or broken previews.
+
+    - `og:type`: "website" is correct for a portfolio/home page. Use "article"
+      for individual blog posts or case studies.
+    - `og:url`: Should match the canonical URL exactly.
+    - `og:image`: Minimum recommended: 1200×630px. The aspect ratio of 1.91:1
+      is the OGP standard; Facebook clips to this ratio. Use an absolute URL.
+    - `og:image:alt`: Critical for accessibility — visually impaired users
+      sharing your links need a text description of the preview image.
+    ==========================================================================
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.yourportfolio.com/">
+  <meta property="og:site_name" content="Alex Rivera Portfolio">
+  <meta property="og:title" content="Alex Rivera — Full-Stack Engineer & Open Source Advocate">
+  <meta property="og:description" content="Full-Stack Engineer based in Berlin. React, Node.js, distributed systems. Building tools that developers love.">
+  <meta property="og:image" content="https://www.yourportfolio.com/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alex Rivera smiling in front of a monitor showing code">
+  <meta property="og:locale" content="en_US">
+
+  <!--
+    ==========================================================================
+    TWITTER CARD META TAGS
+    ==========================================================================
+    Twitter does not fully respect OGP for its own card system. These tags
+    mirror OGP but use Twitter's proprietary schema.
+
+    - `twitter:card`: "summary_large_image" renders a large image preview above
+      the tweet text. "summary" renders a small thumbnail to the left.
+      Choose based on whether your og:image is visually impactful.
+    - `twitter:site`: The @handle of the website/brand account (not always the
+      author). Used for attribution in Twitter analytics.
+    - `twitter:creator`: The @handle of the individual author/creator.
+    ==========================================================================
+  -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@yourportfolio">
+  <meta name="twitter:creator" content="@alexrivera_dev">
+  <meta name="twitter:title" content="Alex Rivera — Full-Stack Engineer">
+  <meta name="twitter:description" content="Full-Stack Engineer in Berlin. React, Node.js, open source. Building tools developers love.">
+  <meta name="twitter:image" content="https://www.yourportfolio.com/assets/twitter-card.jpg">
+  <meta name="twitter:image:alt" content="Alex Rivera — Full-Stack Engineer & Open Source Advocate">
+
+  <!--
+    ==========================================================================
+    FAVICON & APP ICON DECLARATIONS
+    ==========================================================================
+    Modern favicon strategy covers multiple contexts:
+    - `icon` (SVG): A scalable, theme-aware favicon for modern browsers. SVG
+      favicons can include a `prefers-color-scheme` media query to switch
+      between light/dark mode — a technique far superior to static .ico files.
+    - `icon` (PNG, 32×32): Fallback for browsers that don't support SVG favicons.
+    - `apple-touch-icon`: Used by iOS/iPadOS when a user adds the site to their
+      Home Screen. 180×180px is the recommended size for modern Apple devices.
+    - `manifest`: Links to a Web App Manifest (webmanifest), enabling PWA
+      (Progressive Web App) installation and defining the app's name, icons,
+      theme color, and display mode for Android home screen shortcuts.
+    ==========================================================================
+  -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!--
+    ==========================================================================
+    THEME COLOR
+    ==========================================================================
+    Controls the browser chrome color (address bar, tab bar) on mobile Chrome,
+    Edge, and some other browsers. Provides a polished, branded feel when the
+    site is saved to a mobile home screen or used in a multi-tab browser view.
+    ==========================================================================
+  -->
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--
+    ==========================================================================
+    STRUCTURED DATA — JSON-LD (Schema.org)
+    ==========================================================================
+    JSON-LD (JavaScript Object Notation for Linked Data) is Google's preferred
+    format for structured data markup. It tells search engines the MEANING of
+    your page content, not just the text. This can unlock "rich results"
+    in Google Search (e.g., Knowledge Panels, sitelinks).
+
+    Using `Person` schema for a personal portfolio communicates:
+    - Who the person is (name, job title, description)
+    - Their digital presence (sameAs URLs link your identity to authoritative
+      external profiles like GitHub, LinkedIn, Twitter)
+
+    `<script type="application/ld+json">` is intentionally inert JavaScript —
+    browsers do not execute it; only crawlers and parsers read it.
+    This is far cleaner than embedding invisible microdata attributes throughout
+    your HTML markup.
+    ==========================================================================
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alex Rivera",
+    "url": "https://www.yourportfolio.com",
+    "image": "https://www.yourportfolio.com/assets/profile-photo.jpg",
+    "jobTitle": "Full-Stack Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Freelance / Open Source"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Berlin",
+      "addressCountry": "DE"
+    },
+    "sameAs": [
+      "https://github.com/alexrivera",
+      "https://linkedin.com/in/alexrivera",
+      "https://twitter.com/alexrivera_dev",
+      "https://dev.to/alexrivera"
+    ]
+  }
+  </script>
+
+</head>
+
+<!--
+  ==============================================================================
+  BODY
+  ==============================================================================
+  The body contains all visible page content. No attributes are added here;
+  all behavior and presentation belong in CSS and JS layers respectively.
+  This strict separation of concerns (structure/presentation/behavior) is a
+  foundational principle of modern, maintainable web architecture.
+  ==============================================================================
+-->
+<body>
+
+  <!--
+    ============================================================================
+    SKIP NAVIGATION LINK
+    ============================================================================
+    This is the FIRST interactive element in the DOM — intentionally so.
+    It is visually hidden by default (via CSS) but becomes visible on keyboard
+    focus. This allows keyboard and screen reader users to skip the repeated
+    navigation links and jump directly to the main content, satisfying:
+    - WCAG 2.4.1 (Bypass Blocks) — Level A compliance requirement
+    - Keyboard-only navigation best practices
+
+    The `href="#main-content"` value corresponds to the `id` on <main> below.
+    Without this link, a keyboard user must tab through every nav item on
+    EVERY page load — a terrible user experience.
+    ============================================================================
+  -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!--
+    ============================================================================
+    SITE HEADER
+    ============================================================================
+    <header> is a landmark element — it creates a navigational landmark that
+    screen reader users can jump to directly via their AT's shortcut keys.
+    
+    When <header> is a direct child of <body>, it is the "banner" landmark
+    (equivalent to role="banner"). There should be only ONE banner landmark
+    per page. 
+    
+    `role="banner"` is technically redundant here (HTML5 <header> as a
+    direct child of <body> maps implicitly to role="banner"), but is included
+    explicitly for older AT that may not support the implicit ARIA mapping.
+    ============================================================================
+  -->
+  <header role="banner">
+
+    <!--
+      =========================================================================
+      SITE IDENTITY / LOGO AREA
+      =========================================================================
+      Wrapping the brand identity in a <div> with a descriptive class is
+      standard practice — it provides a styling hook without adding semantic
+      weight. The logo/brand should be a link back to the homepage (anchor
+      wrapping the logotype text or <img>).
+
+      `aria-label="Alex Rivera — Homepage"` on the anchor clarifies the link's
+      purpose to screen reader users who may encounter it out of context.
+      =========================================================================
+    -->
+    <div class="site-identity">
+      <a href="/" aria-label="Alex Rivera — Homepage">
+        <!--
+          The <abbr> tag semantically marks an abbreviation or acronym.
+          The `title` attribute provides the full expansion — screen readers
+          will announce "Alex Rivera" in full, while the display shows "AR".
+          This is a clean, semantic technique for monogram-style logo text.
+        -->
+        <abbr title="Alex Rivera" aria-label="Alex Rivera">AR</abbr>
+      </a>
+    </div>
+
+    <!--
+      =========================================================================
+      PRIMARY NAVIGATION
+      =========================================================================
+      <nav> is a landmark element that groups a set of navigation links.
+      
+      `aria-label="Primary navigation"` is REQUIRED here. If a page has
+      multiple <nav> elements (e.g., primary + footer), each must have a
+      unique, descriptive `aria-label` so AT users can distinguish them.
+      Without it, VoiceOver would announce "navigation, navigation" twice.
+
+      The <ol> (ordered list) vs <ul> (unordered list) choice is debated.
+      <ul> is generally preferred for nav because the ORDER of nav items
+      doesn't carry inherent semantic meaning (it's a design choice, not
+      a sequence). However, <ol> is defensible if order is intentional and
+      meaningful (e.g., a breadcrumb trail — see the <nav aria-label="Breadcrumb">
+      pattern).
+      =========================================================================
+    -->
+    <nav aria-label="Primary navigation">
+      <ul role="list">
+        <!--
+          `role="list"` on <ul>/<ol> is a defensive practice.
+          Safari + VoiceOver removes list semantics from elements that have
+          CSS `list-style: none` applied (a common reset). Explicitly declaring
+          `role="list"` preserves the semantic meaning regardless of CSS.
+        -->
+        <li><a href="#about">About</a></li>
+        <li><a href="#links">Links</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  </header>
+  <!-- /header -->
+
+
+  <!--
+    ============================================================================
+    MAIN CONTENT AREA
+    ============================================================================
+    <main> is a landmark element representing the dominant, unique content of
+    the document. There MUST be only one <main> per page.
+
+    The `id="main-content"` is the anchor target for the skip-navigation link
+    declared above — these two elements work as a pair.
+
+    `role="main"` is technically redundant for <main> in all modern AT, but is
+    included as a belt-and-suspenders approach for legacy screen reader support.
+    ============================================================================
+  -->
+  <main id="main-content" role="main">
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 1: HERO / PROFILE                                            -->
+    <!-- ==================================================================== -->
+    <!--
+      <section> semantically groups thematically related content.
+      Every <section> should ideally have a heading (h1–h6) that describes it.
+      An <article> would be wrong here — this is not self-contained content
+      that makes sense redistributed or syndicated independently.
+
+      `aria-labelledby="hero-heading"` creates an explicit ARIA relationship
+      between this section and its heading. AT will announce this section as
+      "Hero region, Alex Rivera..." providing immediate context.
+    -->
+    <section aria-labelledby="hero-heading" class="hero-section">
+
+      <!--
+        =======================================================================
+        PROFILE PHOTO
+        =======================================================================
+        Wrapping the <img> in a <figure> is the semantically correct approach
+        for associative content — an image paired with a caption.
+
+        <figcaption> provides the visible caption text associated with the image.
+        The relationship between <figure> and <figcaption> is implicit in HTML5
+        and also exposed to the accessibility tree.
+
+        IMAGE ALT TEXT STRATEGY:
+        - The `alt` attribute is not optional for meaningful images. Its value
+          should convey the IMAGE'S MEANING and CONTEXT, not just describe it
+          literally. "Photo of Alex Rivera" is better than "profile-photo.jpg".
+        - For purely decorative images (e.g., a divider icon), use alt=""
+          (empty string). This signals to AT that the image should be IGNORED,
+          preventing the screen reader from announcing the filename.
+        =======================================================================
+      -->
+      <figure class="profile-figure">
+        <img
+          src="/assets/profile-photo.jpg"
+          alt="Alex Rivera, smiling, in a casual developer workspace setting"
+          width="400"
+          height="400"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        >
+        <!--
+          `loading="eager"` + `fetchpriority="high"` for LCP (Largest Contentful
+          Paint) optimization. The hero image is above the fold and is typically
+          the LCP candidate — browsers should prioritize loading it immediately.
+          Use `loading="lazy"` ONLY for below-the-fold images.
+
+          `width` and `height` attributes prevent layout shift (CLS — Cumulative
+          Layout Shift) by reserving the correct space in the layout BEFORE the
+          image file downloads. Always declare intrinsic dimensions on <img>.
+        -->
+        <figcaption>Alex Rivera — Berlin, Germany</figcaption>
+      </figure>
+
+      <!--
+        =======================================================================
+        HERO TEXT & PROFILE CONTENT
+        =======================================================================
+        Wrapping text content in an <article> within the hero is defensible
+        when the content could stand alone as a profile summary (e.g., in an
+        RSS feed, a "team" page, a search result snippet). However, a plain
+        <div> with a descriptive class is also acceptable here — the choice
+        depends on whether this content is truly self-contained.
+        =======================================================================
+      -->
+      <article class="profile-summary" aria-labelledby="hero-heading">
+
+        <!--
+          The <h1> is the most important heading on the page. There should be
+          exactly ONE <h1> per page. It is the primary subject of the document
+          and a critical SEO signal — search engines weight <h1> text heavily.
+          It should match or closely relate to the <title> tag content.
+        -->
+        <h1 id="hero-heading">Alex Rivera</h1>
+
+        <!--
+          <p> with a role-adjacent title. The `class` attribute is a styling
+          hook only — no semantic meaning.  We use a <p> because this is a
+          short descriptive paragraph, not a heading in the document outline.
+          Wrapping it in an <h2> would be semantically incorrect (headings
+          define document sections, not sub-descriptions of the same entity).
+        -->
+        <p class="profile-tagline">Full-Stack Engineer · Open Source Advocate · Berlin, DE</p>
+
+        <!--
+          <p> for the bio. A clean paragraph is exactly the right semantic
+          element. <blockquote> would be wrong — this is not a quotation from
+          an external source.
+        -->
+        <p class="profile-bio">
+          I build fast, accessible, and resilient web applications. Five years
+          shipping production software at scale — from TypeScript monorepos to
+          distributed event-driven systems. Passionate about developer tooling,
+          performance engineering, and the open web.
+        </p>
+
+        <!--
+          CTA (Call-to-Action) button group. Using <a> tags styled as buttons
+          is correct here because these NAVIGATE to a new URL/anchor — they
+          are links. A <button> element is semantically correct ONLY for
+          actions that DO NOT navigate (e.g., submitting a form, opening a modal).
+          
+          Misusing <button> for navigation or <a> for actions is a common
+          semantic error that breaks keyboard behavior and AT expectations.
+        -->
+        <p class="cta-group">
+          <a href="/assets/alex-rivera-cv.pdf" download="Alex_Rivera_CV.pdf">
+            Download CV
+          </a>
+          <a href="#contact">
+            Get In Touch
+          </a>
+        </p>
+        <!--
+          The `download` attribute on an <a> tag instructs the browser to
+          download the resource instead of navigating to it. The attribute value
+          ("Alex_Rivera_CV.pdf") sets the suggested filename for the saved file.
+          This is far superior to linking to a page that serves the PDF, as it
+          clearly communicates the intent to the user and their AT.
+        -->
+
+      </article>
+
+    </section>
+    <!-- /hero-section -->
+
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 2: PERSONAL LINKS / SOCIALS GRID                            -->
+    <!-- ==================================================================== -->
+    <!--
+      `aria-labelledby` points to the <h2> inside this section. This pattern
+      (section + aria-labelledby pointing to an internal heading) is the
+      gold-standard approach for landmark regions because:
+      1. The heading provides a visible label for sighted users.
+      2. The same text provides an accessible name for AT users.
+      3. It avoids duplicating text (unlike using both aria-label and a heading).
+    -->
+    <section id="links" aria-labelledby="links-heading" class="links-section">
+
+      <header class="section-header">
+        <!--
+          Using <header> inside a <section> is valid and semantically correct.
+          In this context, it is NOT the page-level "banner" landmark — it's
+          a section-scoped header element. It does not create a new landmark.
+          Use it to group the heading + introductory content for a section.
+        -->
+        <h2 id="links-heading">Connect With Me</h2>
+        <p>Find my work and writing across the web.</p>
+      </header>
+
+      <!--
+        The link grid. Using <ul> is correct — this is an unordered list of
+        links with no inherent ranking or sequence. role="list" for the
+        same VoiceOver/CSS reason described in the nav above.
+      -->
+      <ul role="list" class="links-grid" aria-label="Social and professional profile links">
+
+        <!--
+          Each list item contains a single <a> element.
+          
+          `rel="noopener noreferrer"` on external links is a security and
+          performance best practice:
+          - `noopener`: Prevents the newly opened page from accessing the
+            `window.opener` property, which could be exploited to redirect
+            the originating page (reverse tabnapping attack).
+          - `noreferrer`: Also omits the HTTP Referer header, preventing the
+            external site from knowing which page sent the visitor.
+          
+          These two values should ALWAYS accompany `target="_blank"` on
+          external links.
+        -->
+        <li class="link-card">
+          <a
+            href="https://github.com/alexrivera"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Alex Rivera's GitHub profile (opens in new tab)"
+          >
+            <!--
+              The `aria-label` on the <a> element overrides what the screen
+              reader announces for the entire link. This is necessary because:
+              1. The link text alone ("GitHub") is not descriptive enough.
+              2. We communicate `target="_blank"` behavior — "(opens in new tab)"
+                 is a WCAG 2.4.4 best practice for AT users who may not expect
+                 focus to move to a new window.
+            -->
+            <span aria-hidden="true" class="link-icon">
+              <!--
+                `aria-hidden="true"` on decorative icon containers hides them
+                from the accessibility tree entirely. The icon is purely visual;
+                the accessible name is already provided by the parent <a>'s
+                `aria-label`. Without `aria-hidden`, a screen reader might
+                announce "GitHub, link, icon" — redundant and confusing.
+              -->
+            </span>
+            <span class="link-platform">GitHub</span>
+            <span class="link-handle">@alexrivera</span>
+          </a>
+        </li>
+
+        <li class="link-card">
+          <a
+            href="https://linkedin.com/in/alexrivera"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Alex Rivera's LinkedIn profile (opens in new tab)"
+          >
+            <span aria-hidden="true" class="link-icon"></span>
+            <span class="link-platform">LinkedIn</span>
+            <span class="link-handle">Alex Rivera</span>
+          </a>
+        </li>
+
+        <li class="link-card">
+          <a
+            href="https://twitter.com/alexrivera_dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Alex Rivera's X (Twitter) profile (opens in new tab)"
+          >
+            <span aria-hidden="true" class="link-icon"></span>
+            <span class="link-platform">X / Twitter</span>
+            <span class="link-handle">@alexrivera_dev</span>
+          </a>
+        </li>
+
+        <li class="link-card">
+          <a
+            href="https://dev.to/alexrivera"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Read Alex Rivera's articles on DEV Community (opens in new tab)"
+          >
+            <span aria-hidden="true" class="link-icon"></span>
+            <span class="link-platform">DEV Community</span>
+            <span class="link-handle">@alexrivera</span>
+          </a>
+        </li>
+
+        <li class="link-card">
+          <a
+            href="https://npmjs.com/~alexrivera"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Alex Rivera's npm packages (opens in new tab)"
+          >
+            <span aria-hidden="true" class="link-icon"></span>
+            <span class="link-platform">npm</span>
+            <span class="link-handle">~alexrivera</span>
+          </a>
+        </li>
+
+        <li class="link-card">
+          <a
+            href="https://codepen.io/alexrivera"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Explore Alex Rivera's CodePen experiments (opens in new tab)"
+          >
+            <span aria-hidden="true" class="link-icon"></span>
+            <span class="link-platform">CodePen</span>
+            <span class="link-handle">@alexrivera</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </section>
+    <!-- /links-section -->
+
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 3: PROJECT SHOWCASE                                          -->
+    <!-- ==================================================================== -->
+    <section id="projects" aria-labelledby="projects-heading" class="projects-section">
+
+      <header class="section-header">
+        <h2 id="projects-heading">Selected Projects</h2>
+        <p>A curated selection of production work and open-source contributions.</p>
+      </header>
+
+      <!--
+        Using <ol> here IS semantically correct — the projects are presented
+        in a RANKED or CURATED ORDER (most significant first). The ordering
+        carries meaning, so an ordered list is more accurate than <ul>.
+      -->
+      <ol role="list" class="projects-grid">
+
+        <!--
+          Each project is an <article> because each project is an INDEPENDENTLY
+          DISTRIBUTABLE piece of content. If you extracted one project card and
+          placed it on another page, it would still make complete sense on its own.
+          This is the defining criterion for <article> vs <section> vs <div>:
+          "Is this content self-contained and independently meaningful?"
+        -->
+        <li>
+          <article class="project-card" aria-labelledby="project-1-title">
+
+            <!--
+              Project screenshot / preview image.
+              Declaring explicit `width` and `height` prevents CLS (layout shift).
+              `loading="lazy"` is correct here — these images are below the fold
+              and should not block the initial page render.
+            -->
+            <figure class="project-screenshot">
+              <img
+                src="/assets/projects/cachekit-preview.png"
+                alt="CacheKit dashboard showing cache hit/miss rate analytics with a dark theme"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="project-body">
+
+              <!--
+                The `id` on the <h3> is referenced by `aria-labelledby` on the
+                parent <article>. This creates the accessible name for the article
+                landmark — AT users navigating by landmark can jump directly to
+                this project and hear its name announced immediately.
+                
+                <h3> is correct here because the heading hierarchy is:
+                h1 (page title) → h2 (Projects section) → h3 (individual project)
+                Skipping heading levels (e.g., h1 → h3) breaks the document
+                outline and violates WCAG 1.3.1 (Info and Relationships).
+              -->
+              <h3 id="project-1-title">CacheKit</h3>
+
+              <!--
+                <p> with a <strong> for the project type/role.
+                <strong> carries semantic weight — it signals IMPORTANCE, not
+                just visual boldness. Use it for genuinely important text.
+                For purely visual bold, CSS `font-weight: bold` is more appropriate.
+              -->
+              <p><strong>Open Source · TypeScript · Redis · Node.js</strong></p>
+
+              <p class="project-description">
+                A developer-first caching layer with a fluent API, TTL management,
+                and built-in observability. Used by 2,400+ npm weekly downloads.
+                Supports Redis, Memcached, and in-memory strategies via a unified
+                provider interface.
+              </p>
+
+              <!--
+                Technology tags. Using <ul> within a <p> would be invalid HTML.
+                A <ul> directly here is correct. These could also be rendered as
+                plain <span> elements depending on the semantic intent.
+                `aria-label` describes the list's purpose to AT.
+              -->
+              <ul role="list" class="tech-tags" aria-label="Technologies used in CacheKit">
+                <li>TypeScript</li>
+                <li>Node.js</li>
+                <li>Redis</li>
+                <li>Jest</li>
+                <li>Rollup</li>
+              </ul>
+
+              <!--
+                Project action links. Using <nav> inside an <article> is valid
+                and semantically strong — this is a small navigation region
+                specific to this project. The `aria-label` distinguishes it
+                from the page-level navigation.
+              -->
+              <nav class="project-links" aria-label="CacheKit project links">
+                <ul role="list">
+                  <li>
+                    <a
+                      href="https://github.com/alexrivera/cachekit"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View CacheKit source code on GitHub (opens in new tab)"
+                    >
+                      Source Code
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://cachekit.dev"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open CacheKit live documentation site (opens in new tab)"
+                    >
+                      Live Demo / Docs
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+
+            </div>
+            <!-- /project-body -->
+
+          </article>
+        </li>
+        <!-- /project-card 1 -->
+
+
+        <li>
+          <article class="project-card" aria-labelledby="project-2-title">
+
+            <figure class="project-screenshot">
+              <img
+                src="/assets/projects/formcraft-preview.png"
+                alt="FormCraft visual form builder interface showing a drag-and-drop field editor"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="project-body">
+              <h3 id="project-2-title">FormCraft</h3>
+              <p><strong>SaaS Product · React · PostgreSQL · Stripe</strong></p>
+              <p class="project-description">
+                A no-code form builder for product teams. Visual drag-and-drop
+                editor, conditional logic engine, Webhook/Zapier integrations,
+                and GDPR-compliant data storage. Launched and monetized with
+                Stripe; 120 paying customers.
+              </p>
+              <ul role="list" class="tech-tags" aria-label="Technologies used in FormCraft">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>PostgreSQL</li>
+                <li>Stripe</li>
+                <li>AWS S3</li>
+              </ul>
+              <nav class="project-links" aria-label="FormCraft project links">
+                <ul role="list">
+                  <li>
+                    <a
+                      href="https://github.com/alexrivera/formcraft"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View FormCraft source code on GitHub (opens in new tab)"
+                    >
+                      Source Code
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://formcraft.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open FormCraft live application (opens in new tab)"
+                    >
+                      Live Application
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+          </article>
+        </li>
+        <!-- /project-card 2 -->
+
+
+        <li>
+          <article class="project-card" aria-labelledby="project-3-title">
+
+            <figure class="project-screenshot">
+              <img
+                src="/assets/projects/devpulse-preview.png"
+                alt="DevPulse terminal-style CLI dashboard showing live GitHub Activity and PR queue"
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="project-body">
+              <h3 id="project-3-title">DevPulse CLI</h3>
+              <p><strong>Developer Tool · Go · GitHub API · Terminal UI</strong></p>
+              <p class="project-description">
+                A terminal dashboard for developer activity metrics. Aggregates
+                PRs, review queue, commit cadence, and CI/CD pipeline status
+                into a single <kbd>tmux</kbd>-style TUI. Written in Go using the
+                Bubble Tea framework.
+              </p>
+              <!--
+                <kbd> semantically marks keyboard input. Used here because "tmux"
+                is a command-line program name — it's a subtle but correct
+                semantic choice that also enables distinct styling.
+              -->
+              <ul role="list" class="tech-tags" aria-label="Technologies used in DevPulse CLI">
+                <li>Go</li>
+                <li>Bubble Tea</li>
+                <li>GitHub API</li>
+                <li>Docker</li>
+              </ul>
+              <nav class="project-links" aria-label="DevPulse CLI project links">
+                <ul role="list">
+                  <li>
+                    <a
+                      href="https://github.com/alexrivera/devpulse"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View DevPulse CLI source code on GitHub (opens in new tab)"
+                    >
+                      Source Code
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+          </article>
+        </li>
+        <!-- /project-card 3 -->
+
+      </ol>
+
+      <!--
+        A link to a full projects archive page. <p> wrapping an <a> is valid.
+        Using `aria-label` to add descriptive context to a generic "View all"
+        link is WCAG 2.4.6 (Headings and Labels) best practice.
+      -->
+      <p class="view-all-cta">
+        <a
+          href="/projects"
+          aria-label="View the complete archive of Alex Rivera's projects"
+        >
+          View All Projects
+        </a>
+      </p>
+
+    </section>
+    <!-- /projects-section -->
+
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 4: ABOUT / BIO (Aside pattern)                              -->
+    <!-- ==================================================================== -->
+    <!--
+      <aside> is used for content that is tangentially related to the main
+      content — supplementary, but not essential to understanding the primary
+      content. An "About" sidebar, a skills list, or a availability status
+      are appropriate uses.
+
+      If the "About" content were the PAGE'S ENTIRE PURPOSE, a <section> or
+      <article> would be more appropriate. Here, it's supplementary to
+      the projects and contact sections.
+    -->
+    <aside aria-labelledby="about-heading" class="about-aside">
+
+      <h2 id="about-heading">About Me</h2>
+
+      <p>
+        Based in Berlin, I have been writing software professionally for over five years,
+        with a focus on full-stack web development and systems design. I hold a BSc in
+        Computer Science from TU Berlin and have contributed to projects across
+        fintech, developer tooling, and e-commerce.
+      </p>
+
+      <p>
+        Outside of engineering, I write about web performance and open source on
+        <a
+          href="https://dev.to/alexrivera"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Read Alex Rivera's articles on DEV Community (opens in new tab)"
+        >DEV Community</a> and speak occasionally at local meetups.
+      </p>
+
+      <!--
+        SKILLS LIST
+        Using a <dl> (description list) for skills is semantically precise:
+        the skill NAME is the term (<dt>) and the proficiency/context is the
+        description (<dd>). This is more semantically rich than a plain <ul>.
+        
+        An alternative approach: <ul> with short plain text items is also valid
+        and simpler. The <dl> choice is better when each skill has associated
+        metadata (level, context, years of experience).
+      -->
+      <section aria-labelledby="skills-heading">
+        <h3 id="skills-heading">Core Skills</h3>
+        <dl class="skills-list">
+          <dt>Languages</dt>
+          <dd>TypeScript, JavaScript (ES2024), Go, Python, SQL</dd>
+
+          <dt>Frontend</dt>
+          <dd>React, Next.js, Astro, Accessibility (WCAG 2.2), Web Performance</dd>
+
+          <dt>Backend</dt>
+          <dd>Node.js, Express, Fastify, PostgreSQL, Redis, REST & GraphQL</dd>
+
+          <dt>Infrastructure</dt>
+          <dd>Docker, AWS (EC2, S3, Lambda), Vercel, GitHub Actions, Terraform</dd>
+        </dl>
+      </section>
+
+      <!--
+        AVAILABILITY STATUS
+        <p> with a status indicator. Using `aria-label` on the status span
+        gives AT users a clear, unambiguous reading ("Currently available
+        for freelance work") instead of having them try to infer meaning from
+        a green dot icon or the word "Available" alone.
+      -->
+      <p class="availability-status">
+        <span
+          aria-label="Status: Currently available for freelance and contract work"
+          role="status"
+        >
+          <!--
+            `role="status"` marks this as a live region that represents a
+            status update. If JavaScript were to update this text dynamically
+            (e.g., "Now unavailable"), AT would announce the change.
+            Even for static content, the role correctly communicates semantics.
+          -->
+          Available for Work
+        </span>
+      </p>
+
+    </aside>
+    <!-- /about-aside -->
+
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 5: CONTACT FORM                                             -->
+    <!-- ==================================================================== -->
+    <section id="contact" aria-labelledby="contact-heading" class="contact-section">
+
+      <header class="section-header">
+        <h2 id="contact-heading">Get In Touch</h2>
+        <p>Have a project in mind, a question, or just want to say hello? I read every message.</p>
+      </header>
+
+      <!--
+        ========================================================================
+        ACCESSIBLE CONTACT FORM
+        ========================================================================
+        `novalidate` attribute: Disables the browser's native validation UI.
+        This is done intentionally on production forms so JavaScript can
+        implement custom, styled, and more accessible validation messages.
+        For this pure HTML file, we document the practice — in production,
+        custom JS validation would be implemented.
+        
+        `action` points to a server-side form handler (e.g., a backend endpoint,
+        Netlify Forms, Formspree). Without `action`, the form submits to the
+        current URL, which is usually incorrect behavior.
+        
+        `method="post"` is ALWAYS correct for contact forms:
+        - POST sends data in the request body — appropriate for user-submitted data.
+        - GET appends data to the URL as query parameters — appropriate only
+          for search/filter forms, and NEVER for sensitive data (a mailto with
+          the user's message visible in the URL is a privacy issue).
+        ========================================================================
+      -->
+      <form
+        action="/api/contact"
+        method="post"
+        novalidate
+        aria-labelledby="contact-heading"
+        class="contact-form"
+      >
+
+        <!--
+          `<fieldset>` groups related form controls. `<legend>` provides the
+          accessible name for the group. Screen readers announce the legend
+          text before each field within the fieldset, providing context:
+          "Personal Information group, Full Name, edit text".
+          This is especially important for complex or multi-section forms.
+        -->
+        <fieldset>
+          <legend>Personal Information</legend>
+
+          <!--
+            FORM FIELD PATTERN — GOLD STANDARD:
+            
+            The correct pattern for each field is:
+            1. <label> — ALWAYS explicit, using `for` attribute linked to input `id`.
+               NEVER use `placeholder` as a substitute for <label>. Placeholders
+               disappear on input, violating cognitive accessibility requirements.
+            2. <input> / <select> / <textarea> — with the correct `type` attribute.
+            3. Optional: <small> or another element for hint text, linked via
+               `aria-describedby` on the input.
+            4. Error message element (empty by default), linked via `aria-describedby`,
+               revealed and populated by JS when validation fails.
+          -->
+
+          <div class="form-group">
+            <label for="contact-name">
+              Full Name
+              <!--
+                Marking required fields in the label text is a user experience
+                best practice. The `*` alone is insufficient for AT; pairing it
+                with a descriptive aria-label or `<abbr>` is more accessible.
+              -->
+              <abbr title="Required field" aria-label="required">*</abbr>
+            </label>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              autocomplete="name"
+              placeholder="Jane Smith"
+              required
+              aria-required="true"
+              aria-describedby="contact-name-hint contact-name-error"
+            >
+            <!--
+              `autocomplete="name"` enables the browser's autofill feature,
+              dramatically improving UX for returning visitors. The token values
+              ("name", "email", "tel") are part of the HTML5 Living Standard.
+              Autofill is also an accessibility feature — it reduces cognitive
+              load and motor effort for users with disabilities.
+
+              `aria-required="true"` is the ARIA counterpart to the HTML5
+              `required` attribute. Including both ensures maximum AT
+              compatibility across older and custom form implementations.
+
+              `aria-describedby` can take MULTIPLE IDs (space-separated).
+              AT will read hint text first, then field content, then error text.
+            -->
+            <small id="contact-name-hint" class="field-hint">
+              Enter your first and last name.
+            </small>
+            <!--
+              Error message container. Empty by default. JS would:
+              1. Populate this <span> with the error message text.
+              2. Set aria-live="polite" or aria-live="assertive" (or use a
+                 role="alert") to announce the error to AT immediately.
+              3. Add `aria-invalid="true"` to the <input> element.
+            -->
+            <span
+              id="contact-name-error"
+              class="field-error"
+              role="alert"
+              aria-live="polite"
+            >
+              <!-- Validation error text injected here by JavaScript -->
+            </span>
+          </div>
+          <!-- /form-group: name -->
+
+          <div class="form-group">
+            <label for="contact-email">
+              Email Address
+              <abbr title="Required field" aria-label="required">*</abbr>
+            </label>
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              autocomplete="email"
+              placeholder="jane@example.com"
+              required
+              aria-required="true"
+              aria-describedby="contact-email-hint contact-email-error"
+              inputmode="email"
+            >
+            <!--
+              `type="email"` enables:
+              1. Browser-native email format validation.
+              2. On mobile: triggers the email-optimized keyboard (@ key prominent).
+              3. Combined with `inputmode="email"` for maximum mobile keyboard support.
+            -->
+            <small id="contact-email-hint" class="field-hint">
+              Your email will never be shared or sold.
+            </small>
+            <span
+              id="contact-email-error"
+              class="field-error"
+              role="alert"
+              aria-live="polite"
+            >
+            </span>
+          </div>
+          <!-- /form-group: email -->
+
+        </fieldset>
+
+
+        <fieldset>
+          <legend>Project Details</legend>
+
+          <div class="form-group">
+            <label for="contact-subject">
+              Subject
+              <abbr title="Required field" aria-label="required">*</abbr>
+            </label>
+            <!--
+              <select> for a fixed set of options. Using <select> instead of
+              a free-text <input> constrains the user to valid choices, reducing
+              backend validation complexity and data inconsistency.
+              
+              The first <option> is intentionally empty and non-selectable — it
+              acts as a prompt/placeholder. Without `value=""`, it would submit
+              an empty string. The `disabled` + `selected` combination ensures:
+              1. The prompt is shown by default (selected).
+              2. It cannot be re-selected after the user picks a real option (disabled).
+              3. Form validation catches an unset select (required).
+            -->
+            <select
+              id="contact-subject"
+              name="subject"
+              required
+              aria-required="true"
+              aria-describedby="contact-subject-error"
+            >
+              <option value="" disabled selected>Select a topic...</option>
+              <option value="freelance">Freelance / Contract Work</option>
+              <option value="fulltime">Full-Time Opportunity</option>
+              <option value="collaboration">Open Source Collaboration</option>
+              <option value="speaking">Speaking / Mentoring</option>
+              <option value="other">Other</option>
+            </select>
+            <span
+              id="contact-subject-error"
+              class="field-error"
+              role="alert"
+              aria-live="polite"
+            >
+            </span>
+          </div>
+          <!-- /form-group: subject -->
+
+          <div class="form-group">
+            <label for="contact-budget">
+              Approximate Budget
+            </label>
+            <!--
+              `type="text"` is correct for budget — currency formatting varies
+              internationally and using `type="number"` is problematic (it strips
+              leading zeros, has inconsistent browser spinners, and poor a11y on
+              mobile). A text input with `inputmode="decimal"` is the recommended
+              modern pattern for currency fields.
+            -->
+            <input
+              type="text"
+              id="contact-budget"
+              name="budget"
+              placeholder="e.g. €5,000–€10,000"
+              inputmode="decimal"
+              aria-describedby="contact-budget-hint"
+            >
+            <small id="contact-budget-hint" class="field-hint">
+              Optional. Helps me respond with the most relevant proposal.
+            </small>
+          </div>
+          <!-- /form-group: budget -->
+
+          <div class="form-group">
+            <label for="contact-message">
+              Message
+              <abbr title="Required field" aria-label="required">*</abbr>
+            </label>
+            <!--
+              <textarea> for multi-line free text. Note:
+              - `rows` gives an initial visible height hint (CSS overrides this).
+              - There is NO `placeholder` substitute for label here.
+              - `spellcheck="true"` is the browser default but being explicit
+                is a courtesy to users who may have it globally disabled.
+              - No closing content between tags — <textarea></textarea> —
+                pre-filled text would appear in the field otherwise.
+            -->
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="6"
+              placeholder="Tell me about your project, timeline, and goals..."
+              required
+              aria-required="true"
+              aria-describedby="contact-message-hint contact-message-error"
+              spellcheck="true"
+            ></textarea>
+            <small id="contact-message-hint" class="field-hint">
+              Minimum 20 characters. Be as specific as you'd like.
+            </small>
+            <span
+              id="contact-message-error"
+              class="field-error"
+              role="alert"
+              aria-live="polite"
+            >
+            </span>
+          </div>
+          <!-- /form-group: message -->
+
+        </fieldset>
+
+
+        <!--
+          HONEYPOT FIELD — Anti-Spam technique
+          A hidden input field that legitimate users (and their browsers) will
+          leave empty. Bots that blindly fill all fields will populate it.
+          The server checks: if this field has a value, discard the submission.
+          
+          `tabindex="-1"`: Removes it from the tab order entirely.
+          `aria-hidden="true"`: Hides it from the accessibility tree.
+          `autocomplete="off"`: Prevents browsers from autofilling it.
+          The CSS class would set `display: none` or `position: absolute; 
+          left: -9999px` — invisible to sighted users.
+        -->
+        <div
+          class="honeypot-trap"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <label for="contact-website">Leave this field empty</label>
+          <input
+            type="text"
+            id="contact-website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          >
+        </div>
+
+
+        <fieldset>
+          <legend>Consent & Submission</legend>
+
+          <!--
+            GDPR CONSENT CHECKBOX
+            Under GDPR (and similar regulations), collecting and processing
+            contact form data requires informed, affirmative consent.
+            
+            Using `type="checkbox"` with `required` is the correct HTML5 pattern:
+            browsers will block form submission if the checkbox is unchecked.
+            
+            The `<label>` must describe WHAT the user is consenting to —
+            a generic "I agree" is insufficient for genuine informed consent.
+          -->
+          <div class="form-group form-group--checkbox">
+            <input
+              type="checkbox"
+              id="consent-gdpr"
+              name="consent"
+              required
+              aria-required="true"
+              aria-describedby="consent-gdpr-description"
+            >
+            <label for="consent-gdpr">
+              I agree that Alex Rivera may store my name and email address
+              to respond to this message, in accordance with his
+              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+              <abbr title="Required" aria-label="required">*</abbr>
+            </label>
+            <small id="consent-gdpr-description" class="field-hint">
+              Your data will not be shared with third parties. You may request
+              deletion at any time.
+            </small>
+          </div>
+
+          <!--
+            SUBMIT BUTTON
+            Using `type="submit"` on a <button> inside a <form> is the correct
+            semantic approach. Key choices:
+            - `<button type="submit">` is preferred over `<input type="submit">`
+              because <button> can contain rich HTML content (icons, spans)
+              while <input> can only display plain text in its `value` attribute.
+            - `aria-describedby` links to helper text explaining what happens
+              on submission — especially important for users who may be unsure.
+          -->
+          <div class="form-submit">
+            <button
+              type="submit"
+              aria-describedby="form-submit-description"
+            >
+              Send Message
+            </button>
+            <small id="form-submit-description">
+              I typically respond within 1–2 business days.
+            </small>
+          </div>
+
+        </fieldset>
+
+      </form>
+      <!-- /contact-form -->
+
+    </section>
+    <!-- /contact-section -->
+
+  </main>
+  <!-- /main#main-content -->
+
+
+  <!--
+    ============================================================================
+    SITE FOOTER
+    ============================================================================
+    <footer> as a direct child of <body> creates a "contentinfo" landmark
+    (equivalent to role="contentinfo"). This landmark should contain metadata
+    ABOUT the site: copyright, legal links, sitemap links, and secondary nav.
+    
+    There should be only ONE contentinfo landmark per page, just as there
+    should be only one banner (<header>).
+    
+    `role="contentinfo"` is included explicitly for older AT compatibility,
+    though modern browsers handle the implicit ARIA mapping for <footer>.
+    ============================================================================
+  -->
+  <footer role="contentinfo">
+
+    <!--
+      Footer navigation — secondary, utility-level links.
+      A separate <nav> element with a distinct `aria-label` is required to
+      differentiate this from the primary navigation in the <header>.
+    -->
+    <nav aria-label="Footer navigation">
+      <ul role="list" class="footer-nav">
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/sitemap.xml" type="application/xml">Sitemap</a></li>
+        <!--
+          `type="application/xml"` on a sitemap link is a useful hint for
+          crawlers and developer tools, though it doesn't affect rendering.
+        -->
+        <li><a href="/uses">/uses</a></li>
+        <li><a href="/now">/now</a></li>
+      </ul>
+    </nav>
+
+    <!--
+      COPYRIGHT NOTICE
+      <small> is semantically correct for fine-print text such as legal
+      disclaimers, copyright notices, and caveats. It does not imply a
+      smaller font size (that's a CSS concern) — it signals REDUCED LEGAL
+      or side-comment importance.
+
+      <time> wraps machine-readable date/time values. The `datetime` attribute
+      provides the ISO 8601 format (machine-readable) while the element
+      content provides the human-readable format.
+    -->
+    <small>
+      &copy;
+      <time datetime="2024">2024</time>
+      Alex Rivera. Built with semantic HTML5, zero dependencies.
+    </small>
+
+    <!--
+      "BACK TO TOP" LINK
+      A subtle but important UX and accessibility feature for long pages.
+      It allows keyboard users and mouse users to return to the top without
+      scrolling — targets the `id="main-content"` on <main>.
+      
+      Placing it at the end of the <footer> is the conventional location.
+    -->
+    <p>
+      <a href="#main-content" aria-label="Back to top of page">↑ Back to Top</a>
+    </p>
+
+  </footer>
+  <!-- /footer -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <script src="js/main.js"></script>
+</body>
+</html>
